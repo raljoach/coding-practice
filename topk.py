@@ -19,10 +19,8 @@ def topK(scores,k):
     max_heap = [-value for value in list_scores]
     heapq.heapify(max_heap)
 
-    end = k
     distinct_count = len(set_scores)
-    if distinct_count < k:
-        end = distinct_count
+    end = min(k, distinct_count)
     top_scores = set()
     for i in range(end):
         top_scores.add(-heapq.heappop(max_heap))
