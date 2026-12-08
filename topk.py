@@ -45,12 +45,6 @@ def topKOld(scores, k):
     top_k_scores = sort_again[:k]
     top_scores = set(top_k_scores)
 
-    # Works but better way below
-    # indices = []
-    # for i in range(count):
-    #     if scores[i] in top_scores:
-    #         indices.append(i)
-
     indices = []
     for i, score in enumerate(scores):
         if score in top_scores:
