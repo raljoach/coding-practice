@@ -17,8 +17,7 @@ def topK(scores, k):
     sort_again = sorted(list_scores,reverse=True)
     top_k_scores = sort_again[:k]
     top_scores = set(top_k_scores)
-    #top_scores = set(sorted(list(set(sorted_scores)))[:k])
-    print('top scores', top_scores)
+
     indices = []
     for i in range(count):
         if scores[i] in top_scores:
