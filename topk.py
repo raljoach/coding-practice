@@ -1,10 +1,35 @@
+import heapq
 # Given a list of scores (index = participant ID) and k, 
 # return every index whose score is among the top k distinct scores, 
 # in ascending index order. Example: [85, 92, 78, 92, 90], k=3 → 
 # top distinct scores 92, 90, 85 → [0, 1, 3, 4]. 
 # Handle k=0, k larger than the number of distinct scores, and empty input.
 
-def topK(scores, k):
+def topK(scores,k):
+    count = len(scores)
+    if k==0 or count==0:
+        return []
+    
+    if count<k:
+        return list(range(count))
+
+    
+    set_scores = set(scores)
+    list_scores = list(set_scores)
+    max_heap = [-value for value in list_scores]
+    heapq.heapify(max_heap)
+
+    top_scores = set()
+    for i in range(len(set_scores)):
+        top_scores.add(-heapq.heappop(max_heap))
+
+    indices = []
+    for i, score in enumerate(scores):
+        if score in top_scores:
+            indices.append(i)
+    return indices
+
+def topKOld(scores, k):
     count = len(scores)
     if k==0 or count==0:
         return []
