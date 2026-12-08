@@ -134,3 +134,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+""" FOLLOW-UP
+Last piece of the drill — the complexity statement, in your words:
+Part 1, the sort version: time complexity?
+Part 2, your heapify-then-pop-k version: time complexity?
+Part 3, The bounded min-heap variant: time and extra memory?
+"""
+
+""" ANSWER:
+1. O(nlogn) - sort step
+2. O(n) - n insertions, k times searching for max which takes logn each, but when k is small, the n insertions dominates
+3. If you only save the top k in a min heap, then you reduce the memory footprint to O(k) while keeping the run time O(n) for inserts
+"""
